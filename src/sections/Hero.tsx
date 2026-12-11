@@ -1,9 +1,8 @@
 import type { CSSProperties } from 'react';
-import { ArrowDown, ArrowRight, Mail } from 'lucide-react';
+import { ArrowDown, ArrowRight, Download, Mail } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { profile, socials } from '../data/profile';
 import { education } from '../data/education';
-import { projects } from '../data/projects';
 import { ButtonLink } from '../components/Button';
 import { ProfilePortrait } from '../components/ProfilePortrait';
 import { GitHubIcon, LinkedInIcon } from '../components/icons';
@@ -12,7 +11,7 @@ export function Hero() {
   const meta = [
     { k: 'Studying', v: `${education.department} · ${education.expectedGraduation}` },
     { k: 'Focus', v: 'Machine Learning · Deep Learning' },
-    { k: 'Public projects', v: `${projects.length} documented case studies` },
+    { k: 'IoT training', v: '~230h · Samsung SIC' },
   ];
 
   return (
@@ -71,6 +70,10 @@ export function Hero() {
                 Email
               </ButtonLink>
             )}
+            <ButtonLink href="/Muhammed_Hussien_CV.pdf" download aria-label="Download CV (PDF)">
+              <Download className="h-4 w-4" />
+              Download CV
+            </ButtonLink>
           </div>
 
           <dl

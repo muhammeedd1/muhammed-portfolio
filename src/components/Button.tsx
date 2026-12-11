@@ -24,7 +24,8 @@ interface ButtonLinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
 /** Anchor styled as a button. Internal paths ("/...") use the router. */
 export function ButtonLink({ href, variant = 'secondary', external, className = '', children, ...rest }: ButtonLinkProps) {
   const cls = `${base} ${variants[variant]} ${className}`;
-  if (href.startsWith('/') && !external) {
+  // File downloads must bypass the router so the browser fetches the file.
+  if (href.startsWith('/') && !external && rest.download === undefined) {
     return (
       <Link to={href} className={cls} {...rest}>
         {children}

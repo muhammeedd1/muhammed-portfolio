@@ -21,7 +21,8 @@ export const certifications: Certification[] = [
     issuer: 'DeepLearning.AI · Andrew Ng',
     date: null,
     // TODO (you): paste the Coursera credential URL here to show the "View credential" button.
-    credentialUrl: null,
+    credentialUrl: 'https://www.coursera.org/specializations/machine-learning-introduction',
+    linkLabel: 'View course',
     file: null,
     description:
       "Andrew Ng's machine learning course from DeepLearning.AI, covering the core concepts behind training and evaluating machine learning models.",

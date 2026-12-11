@@ -1,4 +1,5 @@
-import { ArrowUpRight, Mail } from 'lucide-react';
+import { ArrowUpRight, Download, Mail } from 'lucide-react';
+import { ButtonLink } from '../components/Button';
 import { profile, socials } from '../data/profile';
 import { Reveal } from '../components/Reveal';
 import { GitHubIcon, LinkedInIcon } from '../components/icons';
@@ -61,6 +62,12 @@ export function Contact() {
               </li>
             ))}
           </ul>
+          <div className="mt-8 flex justify-center">
+            <ButtonLink href="/Muhammed_Hussien_CV.pdf" download aria-label="Download CV (PDF)">
+              <Download className="h-4 w-4" />
+              Download CV
+            </ButtonLink>
+          </div>
         </Reveal>
       </div>
     </section>
