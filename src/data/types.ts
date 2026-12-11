@@ -63,6 +63,8 @@ export interface Certification {
   date: string | null;
   /** Public verification link. Null → hidden. */
   credentialUrl: string | null;
+  /** Text for the credentialUrl button. Defaults to "View credential". */
+  linkLabel?: string;
   /** Image or PDF placed in /public/certificates/. Null → hidden. */
   file: string | null;
   description: string;

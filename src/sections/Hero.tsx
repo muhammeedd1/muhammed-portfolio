@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react';
-import { ArrowDown, ArrowRight } from 'lucide-react';
+import { ArrowDown, ArrowRight, Mail } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { profile, socials } from '../data/profile';
 import { education } from '../data/education';
@@ -11,7 +11,7 @@ import { GitHubIcon, LinkedInIcon } from '../components/icons';
 export function Hero() {
   const meta = [
     { k: 'Studying', v: `${education.department} · ${education.expectedGraduation}` },
-    { k: 'Focus', v: 'Machine Learning · Intelligent Systems' },
+    { k: 'Focus', v: 'Machine Learning · Deep Learning' },
     { k: 'Public projects', v: `${projects.length} documented case studies` },
   ];
 
@@ -65,6 +65,12 @@ export function Hero() {
               <LinkedInIcon className="h-4 w-4" />
               LinkedIn
             </ButtonLink>
+            {profile.email && (
+              <ButtonLink href={`mailto:${profile.email}`} aria-label={`Email ${profile.name}`}>
+                <Mail className="h-4 w-4" />
+                Email
+              </ButtonLink>
+            )}
           </div>
 
           <dl

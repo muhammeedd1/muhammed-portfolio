@@ -10,13 +10,18 @@ import type { Project } from './types';
  * `visual` (or add a new illustration in components/ProjectVisual.tsx).
  * Screenshots: put files in public/images/projects/ and list them in
  * `screenshots`. Only set `liveUrl` when a working public demo exists.
+ *
+ * Metrics: show only test / held-out results, and record the exact source
+ * next to each project. Unfinished work uses status 'In progress'.
  */
 
 export const projects: Project[] = [
   {
+    // Metric source: notebooks/notebook.ipynb, cell 45 — best_model.evaluate on the
+    // stratified 30% test split (3,000 rows, random_state=42) → test_acc 0.834.
     slug: 'churn-classification-api',
     title: 'Customer Churn Classification API',
-    tagline: 'From EDA to a served neural network that predicts bank-customer churn.',
+    tagline: 'From EDA to a served neural network that predicts bank-customer churn — 83.4% test accuracy.',
     description:
       'An end-to-end machine learning pipeline that predicts whether a bank customer is likely to leave. It covers exploratory analysis, a reusable preprocessing pipeline, an artificial neural network improved through regularization and hyperparameter tuning, and a FastAPI prediction endpoint.',
     status: 'Completed',
@@ -84,11 +89,17 @@ export const projects: Project[] = [
     ],
   },
   {
+    // Metric source: README §5, reproduced on 2026-12-11 by evaluating the committed
+    // models/*.pkl on train.py's 80/20 split (random_state=42, 1,115 test messages):
+    // accuracy 0.9650 · precision 1.0000 · recall 0.7400 · F1 0.8506 · ROC-AUC 0.9811,
+    // confusion [[965, 0], [39, 111]]. Committed vectorizer vocabulary + idf_ are exactly
+    // equal to a fresh fit on that train split, and the committed MultinomialNB's class and
+    // feature counts match a refit on it. (The notebook's own numbers differ — not used.)
     slug: 'spam-or-ham-sms-classifier-api',
     title: 'Spam or Ham SMS Classifier API',
-    tagline: 'A lightweight NLP text classifier served through a typed, API-key-protected FastAPI service.',
+    tagline: 'A lightweight NLP spam classifier behind an API-key-protected FastAPI service — 1.000 precision, 0.740 recall on the test set.',
     description:
-      'A text-classification service that labels SMS messages as spam or ham. NLTK preprocessing feeds a TF-IDF vectorizer and a Multinomial Naive Bayes model, served through FastAPI with single and batch endpoints, API-key authentication and a Dockerfile.',
+      'A text-classification service that labels SMS messages as spam or ham. NLTK preprocessing feeds a TF-IDF vectorizer and a Multinomial Naive Bayes model, served through FastAPI with single and batch endpoints and API-key authentication, then containerized with Docker and deployed on Blitz.cloud.',
     status: 'Completed',
     statusNote: 'Previously deployed on Blitz.cloud; the hosted instance is currently paused.',
     visual: 'spam',
@@ -149,16 +160,19 @@ export const projects: Project[] = [
     ],
   },
   {
+    // Metric: TODO — rule-based, no held-out evaluation in the repo (README §12).
+    // Run EVALUATE_ON_BOOT in "esp32 circuit/main.py" and record results there first.
+    // "SIC graduation project, team of 4": confirmed by Muhammed (not in the repo).
     slug: 'maintenance-triage-assistant',
     title: 'Maintenance Triage Assistant',
-    tagline: 'Turning vibration signals into a prioritised inspection list.',
+    tagline: 'Turning vibration signals into a prioritised inspection list — my Samsung SIC graduation project.',
     description:
-      'A prototype that extracts vibration features from a bearing dataset, compares each reading with a per-machine baseline and sorts readings into NORMAL, OBSERVE and INSPECT. An offline Python pipeline keeps a SQLite inspection queue; a separate simulated ESP32 → MQTT → Node-RED demo replays recorded data to a dashboard.',
+      'My Samsung Innovation Campus graduation project, built in a team of four. A prototype that extracts vibration features from a bearing dataset, compares each reading with a per-machine baseline and sorts readings into NORMAL, OBSERVE and INSPECT. An offline Python pipeline keeps a SQLite inspection queue; a separate simulated ESP32 → MQTT → Node-RED demo replays recorded data to a dashboard.',
     status: 'Prototype',
     statusNote:
       'Offline pipeline works on recorded data. The IoT part is a simulation that replays the dataset — there is no live sensor.',
     visual: 'triage',
-    tags: ['Python', 'NumPy', 'Pandas', 'SciPy', 'SQLite', 'MQTT', 'Node-RED', 'MicroPython (simulated)'],
+    tags: ['Python', 'NumPy', 'Pandas', 'SciPy', 'SQLite', 'MQTT', 'Node-RED', 'ESP32 · MicroPython (Wokwi)'],
     githubUrl: 'https://github.com/muhammeedd1/Maintenance-Triage-Assistant',
     liveUrl: null,
     facts: [

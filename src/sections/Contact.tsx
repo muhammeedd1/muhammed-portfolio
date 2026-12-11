@@ -34,7 +34,7 @@ export function Contact() {
             Let's build something <span className="serif-accent">useful</span> together.
           </h2>
           <p className="mx-auto mt-6 max-w-xl leading-relaxed text-pretty text-fg-muted sm:text-lg">
-            Whether it's an internship, a junior role, a small project or a collaboration, I'd be glad to hear from you.
+            Whether it's a freelance ML project, an internship, a junior role or a collaboration, I'd be glad to hear from you.
             {!profile.email && ' LinkedIn is the best way to reach me.'}
           </p>
         </Reveal>

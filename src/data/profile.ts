@@ -19,25 +19,24 @@ export const profile = {
   location: 'Egypt',
 
   /** Hero headline. The part in `headlineAccent` is rendered in the serif accent style. */
-  headline: 'Building intelligent solutions through',
-  headlineAccent: 'AI & Machine Learning.',
+  headline: 'Building practical',
+  headlineAccent: 'AI solutions.',
 
-  intro:
-    "I'm Muhammed, an Artificial Intelligence student focused on Machine Learning, Deep Learning and practical intelligent systems. I like turning technical concepts into working applications — and I keep sharpening the engineering skills that make them reliable.",
+  intro: 'Exploring machine learning, model deployment, and intelligent systems connected to the real world.',
 
   /** Short line shown above the headline. */
-  availability: 'Open to internships, junior roles & small projects',
+  availability: 'Open to freelance ML projects, internships & junior roles',
 
   about: [
-    "I'm an Intelligent Systems student at the Faculty of Artificial Intelligence, expecting to graduate in 2027. My coursework and an ongoing AI engineering bootcamp have given me a foundation in statistics, linear algebra and Python, and from there into classical machine learning, neural networks and natural language processing.",
-    'I learn best by building. Rather than stopping at a notebook, I try to carry a model through to something usable: a cleaned dataset, a reproducible preprocessing pipeline, a trained model, and a small typed API that serves it. My projects so far are honest first steps in that direction, and each one is documented with its limitations as well as its results.',
-    "I'm also interested in where AI meets physical systems. Samsung Innovation Campus IoT training introduced me to Raspberry Pi, Linux, MQTT and Node-RED, and I've started combining that with data processing in a vibration-based maintenance triage prototype.",
-    'My goal is to become a well-rounded AI Engineer — someone who can build, deploy and maintain intelligent applications on solid engineering foundations. I am at the beginning of that path, and I am building it one working project at a time.',
+    "I'm an Intelligent Systems student at the Faculty of Artificial Intelligence, expecting to graduate in 2027. My coursework and the AI Engineering Bootcamp: From Beginner to Expert (Udemy, in progress) have given me a foundation in statistics, linear algebra and Python, and from there into classical machine learning, neural networks and natural language processing.",
+    'I learn best by building. Rather than stopping at a notebook, I carry a model through to something usable: a cleaned dataset, a reproducible preprocessing pipeline, a trained and evaluated model, and a small typed API that serves it. Each project is documented with its limitations as well as its results.',
+    "I'm also interested in where AI meets physical systems. Samsung Innovation Campus IoT training introduced me to Raspberry Pi, Linux, MQTT and Node-RED, and my SIC graduation project — built in a team of four — combined that with vibration data processing in a maintenance triage prototype.",
+    "My goal is to become an AI Engineer focused on Edge AI: building models that are not only accurate, but efficient enough to run on real devices. I'm working toward it one documented project at a time.",
   ],
 
   /** Short facts shown beside the About text. */
   quickFacts: [
-    { label: 'Focus', value: 'Machine Learning · Intelligent Systems' },
+    { label: 'Focus', value: 'Machine Learning · Deep Learning' },
     { label: 'Studying', value: 'Intelligent Systems, Faculty of AI' },
     { label: 'Graduating', value: '2027 (expected)' },
     { label: 'Based in', value: 'Egypt' },
@@ -54,7 +53,9 @@ export const profile = {
   profileImageAlt: 'Portrait of Muhammed Hussien',
 
   /** Contact — set your email here. Null hides every email link. */
-  email: null as string | null,
+  email: 'muhammeeddhussien.1@gmail.com' as string | null,
+  // TODO (you): "Download CV" button is pending — add public/Muhammed_Hussien_CV.pdf
+  // (final approved version) and confirm it before the button is added.
 } as const;
 
 export const socials = {

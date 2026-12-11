@@ -13,15 +13,15 @@ export function Services() {
             id="services-title"
             index="07"
             label="What I can help with"
-            title="Small, well-scoped data & ML work."
-            intro="Open to small projects, junior opportunities, and collaborations. I take on work my current skills genuinely support, and I'm upfront about scope before starting."
+            title="Practical ML work, from data to API."
+            intro="Open to freelance projects, junior opportunities and collaborations. I take on work my current skills genuinely support, and I'm upfront about scope before starting."
           />
           <Reveal>
             <div className="card p-6">
               <p className="eyebrow mb-3">Good fit</p>
               <p className="text-sm leading-relaxed text-fg-muted">
-                Well-defined tasks — a dataset to clean and analyse, a baseline model to train and evaluate, or a trained model
-                that needs a simple API. Not a fit for complex production or enterprise AI systems at this stage.
+                Well-defined ML tasks — a dataset to clean and model, a classifier or predictive model to train and evaluate,
+                or a trained model that needs an API and a container.
               </p>
             </div>
           </Reveal>

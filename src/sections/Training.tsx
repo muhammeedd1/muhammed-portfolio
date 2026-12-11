@@ -12,7 +12,7 @@ export function Training() {
           index="05"
           label="Training & certifications"
           title="Structured learning alongside my degree."
-          intro="Formal training that complements my university studies — one focused on machine learning foundations, one on the IoT systems AI often runs alongside."
+          intro="Formal training that complements my university studies — machine learning foundations, an AI engineering bootcamp in progress, and the IoT systems AI often runs alongside."
         />
         <div className="grid gap-5 lg:grid-cols-2">
           {certifications.map((c, i) => {
@@ -48,7 +48,7 @@ export function Training() {
                           rel="noopener noreferrer"
                           className="inline-flex items-center gap-2 rounded-full border border-line-strong px-4 py-2 text-sm text-fg transition-colors hover:border-white/25"
                         >
-                          Verify credential <ExternalLink className="h-3.5 w-3.5" />
+                          {c.linkLabel ?? 'View credential'} <ExternalLink className="h-3.5 w-3.5" />
                         </a>
                       )}
                       {c.file && (

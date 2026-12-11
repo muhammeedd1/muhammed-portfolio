@@ -27,14 +27,17 @@ export const skillGroups: SkillGroup[] = [
       'FastAPI',
       'Pydantic',
       'REST APIs',
+      'Docker',
       'SQLite',
+      'MQTT',
+      'Node-RED',
       'Git & GitHub',
     ],
   },
   {
     id: 'academic',
     title: 'Academic Knowledge',
-    description: 'Studied through university courses and an AI engineering bootcamp.',
+    description: 'Studied through university courses and the AI Engineering Bootcamp (Udemy).',
     items: [
       'Statistics & Probability',
       'Linear Algebra',
@@ -52,7 +55,6 @@ export const skillGroups: SkillGroup[] = [
       'Neural Networks / MLPs',
       'Text Preprocessing & Embeddings',
       'RNN · GRU · LSTM',
-      'Attention & Transformers',
     ],
   },
   {
@@ -62,11 +64,8 @@ export const skillGroups: SkillGroup[] = [
     items: [
       'Linux & Shell Scripting',
       'Raspberry Pi & GPIO',
-      'MQTT',
-      'Node-RED',
       'Node.js basics',
       'Socket Programming',
-      'Docker',
       'SQL',
       'Hugging Face',
       'OpenHAB · Mobius',
@@ -76,40 +75,44 @@ export const skillGroups: SkillGroup[] = [
     id: 'learning',
     title: 'Currently Learning',
     description: 'Active learning goals — not yet professional skills.',
+    // Keep these in sync with `exploring` below (same topics, same order).
     items: [
       'Computer Vision',
+      'Attention & Transformers',
       'Large Language Models',
       'Retrieval-Augmented Generation',
       'Agentic AI',
-      'Advanced API Development',
+      'Edge AI (TensorFlow Lite / on-device inference)',
       'Deployment & MLOps Foundations',
+      'Advanced API Development',
     ],
   },
 ];
 
 /**
  * CURRENTLY EXPLORING — shown in its own section.
+ * Same topics as the "Currently Learning" skill group. The grid is 4 columns
+ * wide on desktop, so keep the count a multiple of 4 to avoid empty cells.
  */
 export const exploring: { title: string; detail: string }[] = [
   { title: 'Computer Vision', detail: 'Image classification fundamentals and convolutional networks.' },
+  { title: 'Attention & Transformers', detail: 'The architecture behind modern NLP and LLMs — the next step after RNNs and LSTMs.' },
   { title: 'Large Language Models', detail: 'How modern LLMs work, and how to use them responsibly in applications.' },
   { title: 'RAG', detail: 'Grounding model answers in retrieved documents and evaluating the results.' },
   { title: 'Agentic AI', detail: 'Tool-using LLM workflows and where they are — and are not — appropriate.' },
-  { title: 'Linux', detail: 'Moving from training-level familiarity to day-to-day comfort on the command line.' },
-  { title: 'Docker', detail: 'Packaging model-serving APIs reproducibly, beyond a first Dockerfile.' },
-  { title: 'SQL', detail: 'Querying and modelling relational data for ML workflows.' },
+  { title: 'Edge AI', detail: 'TensorFlow Lite and on-device inference — where my AI focus meets my IoT background.' },
+  { title: 'Deployment & MLOps Foundations', detail: 'Versioning, monitoring and reproducibly shipping model services.' },
   { title: 'Advanced API Development', detail: 'Testing, authentication, versioning and observability for FastAPI services.' },
 ];
 
 /**
- * WHAT I CAN HELP WITH — beginner-appropriate services.
+ * WHAT I CAN HELP WITH — services backed by my public projects.
  */
 export const services: { title: string; detail: string }[] = [
-  { title: 'Python scripting', detail: 'Small automation scripts and data-processing utilities.' },
-  { title: 'Data cleaning & preprocessing', detail: 'Handling missing values, encoding, scaling and tidy, reusable pipelines.' },
-  { title: 'Exploratory data analysis', detail: 'Understanding a dataset and summarising what it shows, with clear charts.' },
-  { title: 'Data visualization', detail: 'Readable Matplotlib / Seaborn figures for reports and notebooks.' },
-  { title: 'Classification & regression', detail: 'Baseline Scikit-learn models with honest evaluation on held-out data.' },
-  { title: 'Basic NLP text classification', detail: 'TF-IDF-based classifiers for tasks such as spam or topic detection.' },
-  { title: 'Simple FastAPI model serving', detail: 'Wrapping a trained model in a small, typed, documented REST API.' },
+  { title: 'Data preprocessing & feature engineering', detail: 'Cleaning, encoding and scaling data into a reusable pipeline that training and inference share.' },
+  { title: 'Exploratory data analysis', detail: 'Understanding a dataset and summarising what it shows, with clear Matplotlib / Seaborn charts.' },
+  { title: 'ML classification & prediction', detail: 'Predicting outcomes such as customer churn, or classifying text such as spam, evaluated with precision and recall — not accuracy alone.' },
+  { title: 'ML model development & evaluation', detail: 'Training Scikit-learn and Keras models on tabular or text data, with results reported on held-out test data.' },
+  { title: 'FastAPI integration for ML models', detail: 'Wrapping a trained model in a typed FastAPI service with input validation, API-key auth and single or batch endpoints.' },
+  { title: 'ML-powered application development', detail: 'Combining a trained model, a typed API and a Docker container into a small application other software can call.' },
 ];
