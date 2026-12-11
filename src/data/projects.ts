@@ -1,0 +1,225 @@
+import type { Project } from './types';
+
+/**
+ * PROJECTS
+ * ------------------------------------------------------------
+ * Every statement below was checked against the repository's README,
+ * source code and notebook outputs. Keep it that way when editing.
+ *
+ * To add a project: copy one object, give it a unique `slug`, and pick a
+ * `visual` (or add a new illustration in components/ProjectVisual.tsx).
+ * Screenshots: put files in public/images/projects/ and list them in
+ * `screenshots`. Only set `liveUrl` when a working public demo exists.
+ */
+
+export const projects: Project[] = [
+  {
+    slug: 'churn-classification-api',
+    title: 'Customer Churn Classification API',
+    tagline: 'From EDA to a served neural network that predicts bank-customer churn.',
+    description:
+      'An end-to-end machine learning pipeline that predicts whether a bank customer is likely to leave. It covers exploratory analysis, a reusable preprocessing pipeline, an artificial neural network improved through regularization and hyperparameter tuning, and a FastAPI prediction endpoint.',
+    status: 'Completed',
+    statusNote: 'Runs locally via Uvicorn; not publicly hosted.',
+    visual: 'churn',
+    tags: ['Python', 'TensorFlow / Keras', 'Keras Tuner', 'Scikit-learn', 'Pandas', 'FastAPI', 'Pydantic'],
+    githubUrl: 'https://github.com/muhammeedd1/Churn-Classification-API',
+    liveUrl: null,
+    facts: [
+      { label: 'Task', value: 'Binary classification' },
+      { label: 'Model', value: 'ANN (Keras)' },
+      { label: 'Test accuracy', value: '≈ 83.4%', note: 'Tuned model, held-out 30% split' },
+      { label: 'Serving', value: 'FastAPI · /predict' },
+    ],
+    problem:
+      'Banks lose revenue when customers close their accounts, and retention efforts work best when they are aimed early at the customers most likely to leave. The goal was to estimate churn probability from demographic and account data, then make that prediction available to other software through an API rather than leaving it inside a notebook.',
+    approach: [
+      {
+        heading: 'Exploration & preparation',
+        body: [
+          'Column names were normalised and identifier columns (RowNumber, CustomerId, Surname) dropped. The data was checked for missing values and duplicates, and churn was visualised by geography and gender. The data was split 70/30 with stratification to preserve the class balance.',
+        ],
+      },
+      {
+        heading: 'Imbalance & preprocessing',
+        body: [
+          'Instead of resampling, class weights computed with compute_class_weight gave more importance to the minority (churned) class. A Scikit-learn ColumnTransformer scales numerical features, one-hot encodes geography and gender, and passes binary flags through. It is saved with Joblib so inference reuses exactly the same transformation.',
+        ],
+      },
+      {
+        heading: 'Modelling & tuning',
+        body: [
+          'Three ANN versions were trained to reduce overfitting: a five-layer baseline (≈ 80.3% test accuracy), a Dropout variant (≈ 82.8%) and an L2-regularised variant (≈ 82.9%). Keras Tuner RandomSearch with EarlyStopping then searched layer sizes and dropout rates, reaching ≈ 83.4% test accuracy.',
+        ],
+      },
+      {
+        heading: 'Serving',
+        body: [
+          'A FastAPI application loads the preprocessor and best model once at startup. Input is validated by a Pydantic schema with realistic ranges (e.g. credit score 300–850, geography limited to the three countries in the data), and requests must include an API key read from an environment variable.',
+        ],
+      },
+    ],
+    features: [
+      'Reusable preprocessing pipeline saved as preprocessor.joblib',
+      'Class-weighted training for an imbalanced target',
+      'Hyperparameter search with Keras Tuner and EarlyStopping',
+      'POST /predict returning a churn flag and probability',
+      'Pydantic request validation with field ranges and allowed values',
+      'API-key protected endpoints, configured via .env',
+      'Clear separation into config, request, response and inference modules',
+    ],
+    architecture: {
+      caption: 'Training happens in the notebook; the API reuses the saved artifacts.',
+      steps: [
+        { title: 'Customer data', detail: 'CSV of demographic & account features' },
+        { title: 'Preprocessor', detail: 'ColumnTransformer · StandardScaler · OneHotEncoder' },
+        { title: 'Neural network', detail: 'Tuned Keras ANN · sigmoid output' },
+        { title: 'FastAPI', detail: 'POST /predict → prediction + probability' },
+      ],
+    },
+    limitations: [
+      'Accuracy is reported on a single held-out split; no cross-validation or per-class metrics are published in the README.',
+      'Not deployed publicly — the API is run locally with Uvicorn.',
+      'Trained on one public bank-churn dataset; results will not transfer to other customer bases without retraining.',
+    ],
+  },
+  {
+    slug: 'spam-or-ham-sms-classifier-api',
+    title: 'Spam or Ham SMS Classifier API',
+    tagline: 'A lightweight NLP text classifier served through a typed, API-key-protected FastAPI service.',
+    description:
+      'A text-classification service that labels SMS messages as spam or ham. NLTK preprocessing feeds a TF-IDF vectorizer and a Multinomial Naive Bayes model, served through FastAPI with single and batch endpoints, API-key authentication and a Dockerfile.',
+    status: 'Completed',
+    statusNote: 'Previously deployed on Blitz.cloud; the hosted instance is currently paused.',
+    visual: 'spam',
+    tags: ['Python', 'NLTK', 'Scikit-learn', 'TF-IDF', 'Naive Bayes', 'FastAPI', 'Docker'],
+    githubUrl: 'https://github.com/muhammeedd1/Spam-or-Ham-SMS-Classifier-API',
+    liveUrl: null,
+    facts: [
+      { label: 'Dataset', value: '5,572 SMS', note: 'UCI SMS Spam Collection' },
+      { label: 'Spam precision', value: '1.000', note: '0 false positives on 1,115 test messages' },
+      { label: 'Spam recall', value: '0.740', note: 'About 1 in 4 spam messages missed' },
+      { label: 'Accuracy', value: '0.965', note: 'Held-out 20% split' },
+    ],
+    problem:
+      'Unsolicited SMS — phishing links, fake prizes, premium-rate scams — is a real nuisance, and a classic text-classification problem. Because the data is imbalanced, the aim was a lightweight classifier evaluated on precision and recall rather than accuracy alone, wrapped in a service other applications can call.',
+    approach: [
+      {
+        heading: 'Text preprocessing',
+        body: [
+          'Messages are cleaned (non-alphabetic characters removed, lower-cased), tokenized with NLTK, stripped of English stop-words and lemmatized with WordNet. The same preprocess() function is imported by both the training script and the API, which prevents training/serving skew.',
+        ],
+      },
+      {
+        heading: 'Model selection',
+        body: [
+          'An exploratory notebook compared Naive Bayes, Random Forest, KNN and SVC. The deployed model is Multinomial Naive Bayes on unigram TF-IDF features (5,870-term vocabulary) — small, fast on CPU, and with zero false positives on the test split. The vectorizer is fitted on the training split only to avoid leakage.',
+        ],
+      },
+      {
+        heading: 'Service design',
+        body: [
+          'A reproducible train.py writes the model, vectorizer and label encoder as artifacts. The FastAPI service loads them once at startup, validates requests with Pydantic, protects prediction routes with an x-api-key header and reads all configuration from environment variables via pydantic-settings.',
+        ],
+      },
+    ],
+    features: [
+      'POST /predict for one message and POST /predict/batch for up to 150',
+      'Response with label, is_spam flag and confidence',
+      'GET /health reporting status, model-loaded flag and version',
+      'API-key authentication; secret kept out of the image and repository',
+      'Shared preprocessing for training and inference',
+      'Slim Python 3.11 Dockerfile with NLTK data baked in and a non-root user',
+      'Documented limitations and roadmap in the README',
+    ],
+    architecture: {
+      caption: 'Request lifecycle of the classification service.',
+      steps: [
+        { title: 'Client request', detail: 'JSON body + x-api-key header' },
+        { title: 'Preprocessing', detail: 'clean → tokenize → stop-words → lemmatize' },
+        { title: 'TF-IDF + Naive Bayes', detail: 'Sparse features → class probabilities' },
+        { title: 'JSON response', detail: 'label · is_spam · confidence' },
+      ],
+    },
+    limitations: [
+      'Recall of 0.74 at the default threshold — roughly a quarter of spam in the test set is missed.',
+      'English only; modern phishing patterns, URLs and non-English text are out of distribution.',
+      'Preprocessing discards digits and symbols, losing signals such as phone numbers and currency.',
+      'Single shared API key with no rate limiting; automated tests are on the roadmap.',
+    ],
+  },
+  {
+    slug: 'maintenance-triage-assistant',
+    title: 'Maintenance Triage Assistant',
+    tagline: 'Turning vibration signals into a prioritised inspection list.',
+    description:
+      'A prototype that extracts vibration features from a bearing dataset, compares each reading with a per-machine baseline and sorts readings into NORMAL, OBSERVE and INSPECT. An offline Python pipeline keeps a SQLite inspection queue; a separate simulated ESP32 → MQTT → Node-RED demo replays recorded data to a dashboard.',
+    status: 'Prototype',
+    statusNote:
+      'Offline pipeline works on recorded data. The IoT part is a simulation that replays the dataset — there is no live sensor.',
+    visual: 'triage',
+    tags: ['Python', 'NumPy', 'Pandas', 'SciPy', 'SQLite', 'MQTT', 'Node-RED', 'MicroPython (simulated)'],
+    githubUrl: 'https://github.com/muhammeedd1/Maintenance-Triage-Assistant',
+    liveUrl: null,
+    facts: [
+      { label: 'Dataset', value: 'SCA bearings', note: '11 assets, train & test files' },
+      { label: 'Features', value: 'RMS · P2P · kurtosis · crest', note: 'RMS is the only one used for decisions' },
+      { label: 'Decision', value: 'Rule-based', note: 'No ML model is trained' },
+      { label: 'Statuses', value: 'NORMAL · OBSERVE · INSPECT' },
+    ],
+    problem:
+      'Rotating machines produce continuous vibration data that nobody can watch by hand. Alerting on every deviation creates noise; ignoring deviations risks missed faults. The idea was to compare each new reading with what is normal for that specific machine and sensor, and surface only the readings that deserve attention, ranked by urgency.',
+    approach: [
+      {
+        heading: 'Feature extraction',
+        body: [
+          'extract_features.py reads the SCA bearing dataset (.mat files) with SciPy and computes RMS, peak-to-peak, kurtosis and crest factor for every valid signal, skipping signals that are too short or contain non-finite values.',
+        ],
+      },
+      {
+        heading: 'Baselines & triage rules',
+        body: [
+          'For each asset and sensor, the baseline is the median RMS of healthy training rows. Each reading becomes an RMS ratio against that baseline. The offline triage uses fixed experimental thresholds (1.5 → OBSERVE, 2.0 → INSPECT); a second script calibrates per-asset thresholds from the 95th and 99th percentiles of healthy ratios for the simulated device.',
+        ],
+      },
+      {
+        heading: 'Inspection queue',
+        body: [
+          'queue_manager.py syncs OBSERVE and INSPECT results into a SQLite table ordered by priority and ratio, removes entries that are no longer active, and lets a technician acknowledge an item with their name and a timestamp.',
+        ],
+      },
+      {
+        heading: 'Simulated edge-to-dashboard demo',
+        body: [
+          'A MicroPython ESP32 running in the Wokwi simulator replays recorded test rows once per second, applies the same ratio rule, drives LEDs and a buzzer, and publishes over MQTT to a Node-RED flow with a dashboard, alarm tickets, stale-data detection and acknowledgment.',
+        ],
+      },
+    ],
+    features: [
+      'Vibration feature extraction from .mat bearing data',
+      'Per-asset, per-sensor baselines from healthy reference data',
+      'Transparent rule-based triage with priorities',
+      'Percentile-based threshold calibration',
+      'Offline SQLite inspection queue with acknowledgment',
+      'Simulated ESP32 replay publishing JSON over MQTT',
+      'Node-RED dashboard with tickets, event history and offline detection',
+    ],
+    architecture: {
+      caption: 'The offline pipeline and the simulated demo share data, but they are not connected to each other.',
+      steps: [
+        { title: 'SCA .mat files', detail: 'Recorded bearing vibration data' },
+        { title: 'Feature extraction', detail: 'RMS · peak-to-peak · kurtosis · crest factor' },
+        { title: 'Baseline & rules', detail: 'RMS ratio → NORMAL / OBSERVE / INSPECT' },
+        { title: 'Inspection queue', detail: 'SQLite (offline) · Node-RED tickets (simulation)' },
+      ],
+    },
+    limitations: [
+      'The IoT demo replays recorded dataset rows; the simulated sensors in the circuit are not read.',
+      'Decisions use RMS only, and thresholds are calibrated on the same healthy rows that define the baseline — there is no held-out evaluation of detection accuracy.',
+      'Offline and simulated threshold schemes are separate, and the SQLite queue is not synchronised with Node-RED.',
+      'Uses a public MQTT broker without authentication. Educational project — not for real safety decisions.',
+    ],
+  },
+];
+
+export const getProject = (slug: string) => projects.find((p) => p.slug === slug);
