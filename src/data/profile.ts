@@ -6,9 +6,9 @@
  * Email: set `email` to your address (e.g. 'name@example.com').
  * While it is null, no email link is shown anywhere on the site.
  *
- * Photo: put your photo at  public/images/profile.jpg  and rebuild.
- * The site detects the file automatically; until it exists an
- * initials monogram is shown instead.
+ * Photo: put your photo in public/images/ named profile.jpg (or one of
+ * the other names in `profileImageCandidates`) and rebuild. The first
+ * file found is used; if none exists an initials monogram is shown.
  */
 
 export const profile = {
@@ -43,8 +43,14 @@ export const profile = {
     { label: 'Based in', value: 'Egypt' },
   ],
 
-  /** Absolute path (from /public) of your portrait. */
-  profileImage: '/images/profile.jpg',
+  /** Portrait paths (from /public), checked in order at build time. */
+  profileImageCandidates: [
+    '/images/profile.jpg',
+    '/images/profile.jpeg',
+    '/images/profile.png',
+    '/images/profile.webp',
+    '/images/profile.jpg.jpeg',
+  ],
   profileImageAlt: 'Portrait of Muhammed Hussien',
 
   /** Contact — set your email here. Null hides every email link. */

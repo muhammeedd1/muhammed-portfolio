@@ -4,6 +4,7 @@ import { defineConfig, loadEnv, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { projects } from './src/data/projects';
+import { profile } from './src/data/profile';
 
 const DEFAULT_SITE_URL = 'https://muhammed-hussien.vercel.app';
 
@@ -44,14 +45,14 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
   const siteUrl = (env.VITE_SITE_URL || process.env.VITE_SITE_URL || DEFAULT_SITE_URL).replace(/\/+$/, '');
 
-  // Show the real portrait only if the file exists — no broken image requests.
-  const profilePath = fileURLToPath(new URL('./public/images/profile.jpg', import.meta.url));
-  const hasProfilePhoto = existsSync(profilePath);
+  // Use the first portrait file that exists — no broken image requests.
+  const profilePhoto =
+    profile.profileImageCandidates.find((p) => existsSync(fileURLToPath(new URL(`./public${p}`, import.meta.url)))) ?? null;
 
   return {
     plugins: [react(), tailwindcss(), seoPlugin(siteUrl)],
     define: {
-      __HAS_PROFILE_PHOTO__: JSON.stringify(hasProfilePhoto),
+      __PROFILE_PHOTO__: JSON.stringify(profilePhoto),
       __SITE_URL__: JSON.stringify(siteUrl),
     },
   };

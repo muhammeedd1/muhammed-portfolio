@@ -4,13 +4,14 @@ import { profile } from '../data/profile';
 
 /**
  * Portrait with a graceful fallback.
- * The real photo is used only when public/images/profile.jpg exists
- * (detected at build time) and loads successfully; otherwise an
+ * The real photo is used only when a portrait file exists in
+ * public/images/ (detected at build time — see profile.ts) and loads successfully; otherwise an
  * initials monogram is rendered. No stock or generated faces.
  */
 export function ProfilePortrait({ className = '' }: { className?: string }) {
   const [failed, setFailed] = useState(false);
-  const showPhoto = __HAS_PROFILE_PHOTO__ && !failed;
+  const photo = __PROFILE_PHOTO__;
+  const showPhoto = photo !== null && !failed;
 
   return (
     <div className={`relative ${className}`}>
@@ -22,7 +23,7 @@ export function ProfilePortrait({ className = '' }: { className?: string }) {
       <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[1.75rem] border border-line-strong bg-panel shadow-[0_30px_80px_-30px_rgba(0,0,0,0.8)]">
         {showPhoto ? (
           <img
-            src={profile.profileImage}
+            src={photo}
             alt={profile.profileImageAlt}
             width={640}
             height={800}
