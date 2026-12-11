@@ -22,7 +22,7 @@ export default function ProjectPage() {
     <article className="pt-28 sm:pt-32">
       {/* Header */}
       <header className="relative isolate">
-        <div className="bg-hero-glow absolute inset-0 -z-10" aria-hidden="true" />
+        <div className="bg-hero-glow absolute inset-x-0 -top-28 bottom-0 -z-10 sm:-top-32" aria-hidden="true" />
         <div className="container-page">
           <Link to="/#projects" className="inline-flex items-center gap-2 text-sm text-fg-muted transition-colors hover:text-fg">
             <ArrowLeft className="h-4 w-4" /> All projects
