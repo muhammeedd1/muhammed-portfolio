@@ -29,6 +29,8 @@ export const skillGroups: SkillGroup[] = [
       'REST APIs',
       'Docker',
       'SQLite',
+      'MQTT',
+      'Node-RED',
       'Git & GitHub',
     ],
   },
@@ -62,8 +64,6 @@ export const skillGroups: SkillGroup[] = [
     items: [
       'Linux & Shell Scripting',
       'Raspberry Pi & GPIO',
-      'MQTT',
-      'Node-RED',
       'Node.js basics',
       'Socket Programming',
       'SQL',

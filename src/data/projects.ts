@@ -165,24 +165,24 @@ export const projects: Project[] = [
   {
     // Metric: TODO — rule-based, no held-out evaluation in the repo (README §12).
     // Run EVALUATE_ON_BOOT in "esp32 circuit/main.py" and record results there first.
-    // "SIC graduation project, team of 4" and the split of roles: confirmed by Muhammed (not in the repo).
+    // "SIC graduation project, team of 4": confirmed by Muhammed (not in the repo).
     slug: 'maintenance-triage-assistant',
     title: 'Maintenance Triage Assistant',
-    tagline: 'A team prototype that uses vibration data to suggest which machines to inspect first. I built the offline Python pipeline.',
+    tagline: 'Turning vibration signals into a prioritised inspection list — my Samsung SIC graduation project.',
     description:
-      'A Samsung Innovation Campus graduation project, built in a team of four. I built the offline Python pipeline: feature extraction (RMS, peak-to-peak, kurtosis, crest factor), healthy baselines per machine and sensor, percentile-based threshold calibration, rule-based triage (NORMAL / OBSERVE / INSPECT) and a SQLite inspection queue. Teammates built the ESP32 simulation and Node-RED dashboard.',
+      'My Samsung Innovation Campus graduation project, built in a team of four. A prototype that extracts vibration features from a bearing dataset, compares each reading with a per-machine baseline and sorts readings into NORMAL, OBSERVE and INSPECT. An offline Python pipeline keeps a SQLite inspection queue; a separate simulated ESP32 → MQTT → Node-RED demo replays recorded data to a dashboard.',
     status: 'Prototype',
     statusNote:
-      'The pipeline runs on recorded data. This is a team prototype, not a validated fault detector.',
+      'Offline pipeline works on recorded data. The IoT part is a simulation that replays the dataset — there is no live sensor.',
     visual: 'triage',
-    tags: ['Python', 'Pandas', 'NumPy', 'SciPy', 'SQLite'],
+    tags: ['Python', 'NumPy', 'Pandas', 'SciPy', 'SQLite', 'MQTT', 'Node-RED', 'ESP32 · MicroPython (Wokwi)'],
     githubUrl: 'https://github.com/muhammeedd1/Maintenance-Triage-Assistant',
     liveUrl: null,
     facts: [
-      { label: 'My role', value: 'Offline Python pipeline' },
+      { label: 'Dataset', value: 'SCA bearings', note: '11 assets, train & test files' },
       { label: 'Features', value: 'RMS · P2P · kurtosis · crest', note: 'RMS is the only one used for decisions' },
       { label: 'Decision', value: 'Rule-based', note: 'No ML model is trained' },
-      { label: 'Data processed', value: '6,644 signals', note: '11 machines, SCA bearing dataset' },
+      { label: 'Statuses', value: 'NORMAL · OBSERVE · INSPECT' },
     ],
     problem:
       'Rotating machines produce continuous vibration data that nobody can watch by hand. Alerting on every deviation creates noise; ignoring deviations risks missed faults. The idea was to compare each new reading with what is normal for that specific machine and sensor, and surface only the readings that deserve attention, ranked by urgency.',
@@ -196,7 +196,7 @@ export const projects: Project[] = [
       {
         heading: 'Baselines & triage rules',
         body: [
-          'For each asset and sensor, the baseline is the median RMS of healthy training rows. Each reading becomes an RMS ratio against that baseline. The offline triage uses fixed experimental thresholds (1.5 → OBSERVE, 2.0 → INSPECT); a second script calibrates thresholds per machine and sensor from the 95th and 99th percentiles of healthy ratios. The ESP32 simulation uses the calibrated thresholds.',
+          'For each asset and sensor, the baseline is the median RMS of healthy training rows. Each reading becomes an RMS ratio against that baseline. The offline triage uses fixed experimental thresholds (1.5 → OBSERVE, 2.0 → INSPECT); a second script calibrates per-asset thresholds from the 95th and 99th percentiles of healthy ratios for the simulated device.',
         ],
       },
       {
@@ -206,7 +206,7 @@ export const projects: Project[] = [
         ],
       },
       {
-        heading: 'Simulated edge-to-dashboard demo (built by teammates)',
+        heading: 'Simulated edge-to-dashboard demo',
         body: [
           'A MicroPython ESP32 running in the Wokwi simulator replays recorded test rows once per second, applies the same ratio rule, drives LEDs and a buzzer, and publishes over MQTT to a Node-RED flow with a dashboard, alarm tickets, stale-data detection and acknowledgment.',
         ],
@@ -218,6 +218,8 @@ export const projects: Project[] = [
       'Transparent rule-based triage with priorities',
       'Percentile-based threshold calibration',
       'Offline SQLite inspection queue with acknowledgment',
+      'Simulated ESP32 replay publishing JSON over MQTT',
+      'Node-RED dashboard with tickets, event history and offline detection',
     ],
     architecture: {
       caption: 'The offline pipeline and the simulated demo share data, but they are not connected to each other.',

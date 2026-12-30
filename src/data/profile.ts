@@ -30,7 +30,7 @@ export const profile = {
   about: [
     "I'm an Intelligent Systems student at the Faculty of Artificial Intelligence, expecting to graduate in 2027. My coursework and the AI Engineering Bootcamp: From Beginner to Expert (Udemy, in progress) have given me a foundation in statistics, linear algebra and Python, and from there into classical machine learning, neural networks and natural language processing.",
     'I learn best by building. Rather than stopping at a notebook, I carry a model through to something usable: a cleaned dataset, a reproducible preprocessing pipeline, a trained and evaluated model, and a small typed API that serves it. Each project is documented with its limitations as well as its results.',
-    "I'm also interested in where AI meets physical systems. Samsung Innovation Campus IoT training introduced me to Raspberry Pi, Linux, MQTT and Node-RED, and my SIC graduation project was a maintenance triage prototype built in a team of four. I built its offline Python pipeline for vibration data.",
+    "I'm also interested in where AI meets physical systems. Samsung Innovation Campus IoT training introduced me to Raspberry Pi, Linux, MQTT and Node-RED, and my SIC graduation project — built in a team of four — combined that with vibration data processing in a maintenance triage prototype.",
     "My goal is to become an AI Engineer focused on Edge AI: building models that are not only accurate, but efficient enough to run on real devices. I'm working toward it one documented project at a time.",
   ],
 
