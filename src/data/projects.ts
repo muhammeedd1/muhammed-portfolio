@@ -19,9 +19,11 @@ export const projects: Project[] = [
   {
     // Metric source: notebooks/notebook.ipynb, cell 45 — best_model.evaluate on the
     // stratified 30% test split (3,000 rows, random_state=42) → test_acc 0.834.
+    // ROC-AUC 0.866, churn precision 0.584 / recall 0.645 and the 79.6% majority baseline:
+    // recomputed on 2026-12-30 from the committed artifacts on the same split.
     slug: 'churn-classification-api',
-    title: 'Customer Churn Classification API',
-    tagline: 'From EDA to a served neural network that predicts bank-customer churn — 83.4% test accuracy.',
+    title: 'Churn Classification API',
+    tagline: 'An API that estimates how likely a bank customer is to leave — 0.866 ROC-AUC and 83.4% accuracy against a 79.6% baseline.',
     description:
       'An end-to-end machine learning pipeline that predicts whether a bank customer is likely to leave. It covers exploratory analysis, a reusable preprocessing pipeline, an artificial neural network improved through regularization and hyperparameter tuning, and a FastAPI prediction endpoint.',
     status: 'Completed',
@@ -31,10 +33,10 @@ export const projects: Project[] = [
     githubUrl: 'https://github.com/muhammeedd1/Churn-Classification-API',
     liveUrl: null,
     facts: [
-      { label: 'Task', value: 'Binary classification' },
-      { label: 'Model', value: 'ANN (Keras)' },
-      { label: 'Test accuracy', value: '≈ 83.4%', note: 'Tuned model, held-out 30% split' },
-      { label: 'Serving', value: 'FastAPI · /predict' },
+      { label: 'Model', value: 'ANN (Keras)', note: 'Binary classification' },
+      { label: 'Test accuracy', value: '83.4%', note: 'Majority-class baseline: 79.6%' },
+      { label: 'ROC-AUC', value: '0.866', note: '3,000 held-out test customers' },
+      { label: 'Churn class', value: '58.4% precision', note: '64.5% recall for customers who left' },
     ],
     problem:
       'Banks lose revenue when customers close their accounts, and retention efforts work best when they are aimed early at the customers most likely to leave. The goal was to estimate churn probability from demographic and account data, then make that prediction available to other software through an API rather than leaving it inside a notebook.',
@@ -54,7 +56,7 @@ export const projects: Project[] = [
       {
         heading: 'Modelling & tuning',
         body: [
-          'Three ANN versions were trained to reduce overfitting: a five-layer baseline (≈ 80.3% test accuracy), a Dropout variant (≈ 82.8%) and an L2-regularised variant (≈ 82.9%). Keras Tuner RandomSearch with EarlyStopping then searched layer sizes and dropout rates, reaching ≈ 83.4% test accuracy.',
+          'Three ANN versions were trained to reduce overfitting: a five-layer baseline (≈ 80.3% test accuracy), a Dropout variant (≈ 82.8%) and an L2-regularised variant (≈ 82.9%). Keras Tuner RandomSearch with EarlyStopping then searched layer sizes and dropout rates, reaching 83.4% test accuracy and 0.866 ROC-AUC. Always predicting “stays” would score 79.6%. For customers who left, precision is 58.4% and recall is 64.5%.',
         ],
       },
       {
@@ -83,7 +85,8 @@ export const projects: Project[] = [
       ],
     },
     limitations: [
-      'Accuracy is reported on a single held-out split; no cross-validation or per-class metrics are published in the README.',
+      'About 1 in 3 customers who left is missed, and about 4 in 10 churn alerts are wrong.',
+      'Results come from a single held-out split, without cross-validation.',
       'Not deployed publicly — the API is run locally with Uvicorn.',
       'Trained on one public bank-churn dataset; results will not transfer to other customer bases without retraining.',
     ],
@@ -97,20 +100,20 @@ export const projects: Project[] = [
     // feature counts match a refit on it. (The notebook's own numbers differ — not used.)
     slug: 'spam-or-ham-sms-classifier-api',
     title: 'Spam or Ham SMS Classifier API',
-    tagline: 'A lightweight NLP spam classifier behind an API-key-protected FastAPI service — 1.000 precision, 0.740 recall on the test set.',
+    tagline: 'An API that classifies SMS messages as spam or legitimate — 100% precision and 74% recall for spam on 1,115 test messages.',
     description:
-      'A text-classification service that labels SMS messages as spam or ham. NLTK preprocessing feeds a TF-IDF vectorizer and a Multinomial Naive Bayes model, served through FastAPI with single and batch endpoints and API-key authentication, then containerized with Docker and deployed on Blitz.cloud.',
+      'A text-classification service that labels SMS messages as spam or ham. NLTK preprocessing feeds a TF-IDF vectorizer and a Multinomial Naive Bayes model, served through FastAPI with single and batch endpoints and API-key authentication. A Dockerfile is included for running it in a container.',
     status: 'Completed',
-    statusNote: 'Previously deployed on Blitz.cloud; the hosted instance is currently paused.',
+    statusNote: 'Runs locally via Uvicorn; not publicly hosted.',
     visual: 'spam',
     tags: ['Python', 'NLTK', 'Scikit-learn', 'TF-IDF', 'Naive Bayes', 'FastAPI', 'Docker'],
     githubUrl: 'https://github.com/muhammeedd1/Spam-or-Ham-SMS-Classifier-API',
     liveUrl: null,
     facts: [
       { label: 'Dataset', value: '5,572 SMS', note: 'UCI SMS Spam Collection' },
-      { label: 'Spam precision', value: '1.000', note: '0 false positives on 1,115 test messages' },
-      { label: 'Spam recall', value: '0.740', note: 'About 1 in 4 spam messages missed' },
-      { label: 'Accuracy', value: '0.965', note: 'Held-out 20% split' },
+      { label: 'Spam precision', value: '100%', note: 'No legitimate message flagged in 1,115 test messages' },
+      { label: 'Spam recall', value: '74%', note: 'About 1 in 4 spam messages missed' },
+      { label: 'Accuracy', value: '96.5%', note: 'Held-out 20% split' },
     ],
     problem:
       'Unsolicited SMS — phishing links, fake prizes, premium-rate scams — is a real nuisance, and a classic text-classification problem. Because the data is imbalanced, the aim was a lightweight classifier evaluated on precision and recall rather than accuracy alone, wrapped in a service other applications can call.',
@@ -122,9 +125,9 @@ export const projects: Project[] = [
         ],
       },
       {
-        heading: 'Model selection',
+        heading: 'Model',
         body: [
-          'An exploratory notebook compared Naive Bayes, Random Forest, KNN and SVC. The deployed model is Multinomial Naive Bayes on unigram TF-IDF features (5,870-term vocabulary) — small, fast on CPU, and with zero false positives on the test split. The vectorizer is fitted on the training split only to avoid leakage.',
+          'The API uses Multinomial Naive Bayes on unigram TF-IDF features (5,870-term vocabulary). It is small and runs on CPU. On the test split it flagged no legitimate message but missed about 1 in 4 spam messages. The vectorizer is fitted on the training split only to avoid leakage.',
         ],
       },
       {
@@ -153,7 +156,7 @@ export const projects: Project[] = [
       ],
     },
     limitations: [
-      'Recall of 0.74 at the default threshold — roughly a quarter of spam in the test set is missed.',
+      'Recall is 74% at the default threshold: about 1 in 4 spam messages in the test set is missed.',
       'English only; modern phishing patterns, URLs and non-English text are out of distribution.',
       'Preprocessing discards digits and symbols, losing signals such as phone numbers and currency.',
       'Single shared API key with no rate limiting; automated tests are on the roadmap.',
