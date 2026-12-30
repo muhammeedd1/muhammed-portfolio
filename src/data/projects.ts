@@ -85,7 +85,6 @@ export const projects: Project[] = [
       ],
     },
     limitations: [
-      'About 1 in 3 customers who left is missed, and about 4 in 10 churn alerts are wrong.',
       'Results come from a single held-out split, without cross-validation.',
       'Not deployed publicly — the API is run locally with Uvicorn.',
       'Trained on one public bank-churn dataset; results will not transfer to other customer bases without retraining.',
@@ -102,9 +101,9 @@ export const projects: Project[] = [
     title: 'Spam or Ham SMS Classifier API',
     tagline: 'An API that classifies SMS messages as spam or legitimate — 100% precision and 74% recall for spam on 1,115 test messages.',
     description:
-      'A text-classification service that labels SMS messages as spam or ham. NLTK preprocessing feeds a TF-IDF vectorizer and a Multinomial Naive Bayes model, served through FastAPI with single and batch endpoints and API-key authentication. A Dockerfile is included for running it in a container.',
+      'A text-classification service that labels SMS messages as spam or ham. NLTK preprocessing feeds a TF-IDF vectorizer and a Multinomial Naive Bayes model, served through FastAPI with single and batch endpoints and API-key authentication, then containerized with Docker and deployed on Blitz.cloud.',
     status: 'Completed',
-    statusNote: 'Runs locally via Uvicorn; not publicly hosted.',
+    statusNote: 'Previously deployed on Blitz.cloud; the hosted instance is currently paused.',
     visual: 'spam',
     tags: ['Python', 'NLTK', 'Scikit-learn', 'TF-IDF', 'Naive Bayes', 'FastAPI', 'Docker'],
     githubUrl: 'https://github.com/muhammeedd1/Spam-or-Ham-SMS-Classifier-API',
